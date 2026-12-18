@@ -1,6 +1,6 @@
 # This is V3  
-### The goal is to reduce velocity and build with intent  
-### Increase reps in order to build these systems with no notes  
+The goal is to reduce velocity and build with intent  
+Increase reps in order to build these systems with no notes  
 
 
 ## Required Tools for These Labs
