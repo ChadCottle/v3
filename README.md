@@ -17,7 +17,6 @@ https://docs.sigstore.dev/cosign/system_config/installation/
 
 **OPA \(Open Policy Agent\)**, the engine that runs Rego policies. Get it from the official docs at https://www.openpolicyagent.org/docs, or grab the binary directly from https://github.com/open-policy-agent/opa/releases  
 
---2026
 **Conftest**, a utility built on OPA that runs Rego policies against structured config \(like a Terraform plan\) and returns a pass/fail exit code, which is exactly what a CI gate needs. Official install: https://www.conftest.dev/install/ (releases at https://github.com/open-policy-agent/conftest/releases)  
 
 **tfsec**, a static scanner that flags risky Terraform. Note that tfsec is now in maintenance mode, folded into Trivy \(trivy config is the supported successor, and the old check IDs carry over\). The labs use tfsec because it's small and pinnable; everything here works the same if you later switch the scan step to Trivy  
