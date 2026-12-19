@@ -6,6 +6,9 @@
 
 ##### The brief: Using Terraform, you’ll stand up a baseline-secured S3 bucket and a separate logging bucket to capture access activity, then save an evidence artifact confirming compliance. Unlike a screenshot, system-generated proof gives reviewers tamper-resistant assurance.  
 
+---  
+This simple lab, proves the following **NIST 800-53** controls:  
+
 | Control | What it means in plain terms | Where it lives in your code |
 |---|---|---|
 | **SC-28** | Data is encrypted while it sits in storage, so a stolen disk is useless. | `aws_s3_bucket_server_side_encryption_configuration` |
