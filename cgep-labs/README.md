@@ -17,3 +17,21 @@ This simple lab, proves the following **NIST 800-53** controls:
 | **AU-6** | Those records are kept somewhere you can actually review. | the separate log bucket |
 | **CM-6** | The resource is set to an approved configuration, and that's labeled and enforced. | required tags + versioning |  
 
+### What we're building:  
+
+```
+                ┌──────────────────────────────┐
+   default_tags │  Project / Environment /     │
+   (provider)   │  ManagedBy / ComplianceScope │
+                └───────────────┬──────────────┘
+                                │  applied automatically to everything
+             ┌──────────────────┴───────────────────┐
+             ▼                                      ▼
+   ┌────────────────────┐                ┌──────────────────────┐
+   │ primary bucket     │  access logs   │ log bucket           │
+   │ AES256  (SC-28)    │ ──────────────▶│ receives logs (AU-3) │
+   │ versioning ON      │                │ AES256               │
+   │ public-block (AC-3)│                │ public-block (AC-3)  │
+   └────────────────────┘                └──────────────────────┘
+```  
+
