@@ -35,3 +35,5 @@ This simple lab, proves the following **NIST 800-53** controls:
    └────────────────────┘                └──────────────────────┘
 ```  
 
+Think of the top-level `default_tags` block as automated compliance hygiene: every taggable resource inherits the four required tags by default, closing the gap where a single overlooked resource quietly triggers a CM-6 finding.  
+
