@@ -41,3 +41,7 @@ Think of the top-level `default_tags` block as automated compliance hygiene: eve
 
 In **NIST SP 800-53, CM-6 (Configuration Settings)** requires organizations to establish and document mandatory configuration settings for IT products within their systems—using security configuration checklists—that reflect the most restrictive mode consistent with operational requirements. It also requires implementing those settings, documenting and approving any deviations, and monitoring and controlling changes to them.  
 
+### Lab 1 Summary  
+
+_notes to follow_  
+
