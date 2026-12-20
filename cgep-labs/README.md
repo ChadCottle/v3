@@ -37,3 +37,7 @@ This simple lab, proves the following **NIST 800-53** controls:
 
 Think of the top-level `default_tags` block as automated compliance hygiene: every taggable resource inherits the four required tags by default, closing the gap where a single overlooked resource quietly triggers a CM-6 finding.  
 
+### What does CM-6 actually mean?  
+
+In **NIST SP 800-53, CM-6 (Configuration Settings)** requires organizations to establish and document mandatory configuration settings for IT products within their systems—using security configuration checklists—that reflect the most restrictive mode consistent with operational requirements. It also requires implementing those settings, documenting and approving any deviations, and monitoring and controlling changes to them.  
+
