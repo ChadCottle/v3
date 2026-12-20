@@ -1,4 +1,5 @@
 # terraform/primitives/compliant-s3/main.tf
+# "~> 5.0" etc. is soft pinning aka a pessimistic constraint 
 terraform {
   required_version = ">= 1.6"
   required_providers {
