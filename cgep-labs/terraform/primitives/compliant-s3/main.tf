@@ -69,6 +69,7 @@ resource "aws_s3_bucket_versioning" "primary" {
 }
 
 # AC-3: Access control, explicit deny on every public access vector.
+# Require true on all four flags. Any single false value creates an exposure path (partial compliance fails here).
 resource "aws_s3_bucket_public_access_block" "primary" {
   bucket                  = aws_s3_bucket.primary.id
   block_public_acls       = true
