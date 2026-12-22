@@ -48,7 +48,7 @@ We then created `variables.tf` which defines `project_name`, `environment` (dev,
 
 To `main.tf` we added encryption (**SC-28**), versioning (**CM-6**) and access control (**AC-3**) with 4 explicit public access blocks. All four flags must be true—AWS treats them as four separate doors into the bucket. One open flag defeats the control, three out of four isn't compliant, and AC-3 exists to stop that exposure.  
 
-Finally, to `main.tf` we created an encrypted log bucket for **AU-3 / AU-6** that also blocks all public access and ensures that logs ship from the primary bucket to here. `aws_s3_bucket_logging` is what actually implements AU-3, linking the primary bucket's access logs to the log bucket. Without it, you have two buckets and no audit trail.
+Next, in `main.tf` we created an encrypted log bucket for **AU-3 / AU-6** that also blocks all public access and ensures that logs ship from the primary bucket to here. `aws_s3_bucket_logging` is what actually implements AU-3, linking the primary bucket's access logs to the log bucket. Without it, you have two buckets and no audit trail.
 
 ```
 terraform init
@@ -66,3 +66,13 @@ bucket_name = "cgep-lab-dev-data-XXXXXXXX"
 encryption_algorithm = "AES256"  
 log_bucket_arn = "arn:aws:s3:::cgep-lab-dev-logs-XXXXXXXX"  
 
+Finally, we captured evidence of the plan and the state.  
+
+---  
+**SC-28** at server_side_encryption_configuration[].rule[].apply_server_side_encryption_by_default[].sse_algorithm = "AES256"  
+**AC-3** in public_access_block, where all four flags read true  
+**CM-6** in the four tags  
+**AU-3** at logging[].target_bucket  
+
+
+**Bottom line:** we now have machine-readable compliance evidence.  
