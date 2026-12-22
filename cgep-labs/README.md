@@ -57,9 +57,9 @@ terraform plan -out=tfplan -var="project_name=cgep-lab" -var="environment=dev"
 terraform apply -auto-approve tfplan
 ```  
 
-```
 $$\color{green}{\textsf{Apply complete! Resources: 11 added, 0 changed, 0 destroyed.}}$$  
-  
+
+```
 Outputs:  
 
 bucket_arn = "arn:aws:s3:::cgep-lab-dev-data-XXXXXXXX"  
