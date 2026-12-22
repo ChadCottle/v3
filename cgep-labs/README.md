@@ -44,7 +44,9 @@ In **NIST SP 800-53, CM-6 (Configuration Settings)** requires organizations to e
 ### Lab 1 Summary  
 With the scaffolding in place, we built `main.tf` which includes the primary bucket and a logging bucket. **CM-6** is enforced by including the `default_tags` as part of the build.  
 
-We then created `variables.tf` which defines `project_name`, `environment` (dev, staging or test) and `bucket_suffix` which is a random value to ensure uniqueness across AWS.  
+We then created `variables.tf` which defines `project_name`, `environment` (dev, staging or test) and `bucket_suffix` which is a random value to ensure uniqueness across AWS. These validation blocks handle compliance by converting typos into clear plan-time errors instead of mid-deployment surprises.  
+
+To `main.tf` we added encryption (**SC-28**), versioning (**CM-6**) and access control (**AC-3**) with 4 explicit public access blocks. All four flags must be true—AWS treats them as four separate doors into the bucket. One open flag defeats the control, three out of four isn't compliant, and AC-3 exists to stop that exposure.  
 
 
 
