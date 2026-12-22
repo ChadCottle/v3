@@ -95,3 +95,4 @@ aws s3api get-public-access-block  --profile default --bucket "$BUCKET"
 ##### The brief: In this lab, we will establish a standardized pattern on GCP. The key shift is moving away from deploying standalone buckets to deploying a reusable module that provisions them instead, ensuring the security baseline is enforced internally where end users cannot override it.  
 ---
 
+This module packages four components into a single unit: a KMS keyring, a customer-managed encryption key with automated rotation, the IAM binding granting the storage service access to the key, and a default-hardened bucket. Both dev and prod consumers invoke the module with distinct business configurations while inheriting an identical security posture.  
