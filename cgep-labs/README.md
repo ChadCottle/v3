@@ -69,6 +69,16 @@ log_bucket_arn = "arn:aws:s3:::cgep-lab-dev-logs-XXXXXXXX"
 Finally, we captured evidence of the plan and the state.  
 
 ---  
+We can then verify the evidence from the outside using these bash and AWS CLI commands:  
+
+```
+BUCKET=$(terraform output -raw bucket_name)
+
+aws s3api get-bucket-encryption    --profile default --bucket "$BUCKET"
+aws s3api get-bucket-versioning    --profile default --bucket "$BUCKET"
+aws s3api get-public-access-block  --profile default --bucket "$BUCKET"
+```
+
 **SC-28** at server_side_encryption_configuration[].rule[].apply_server_side_encryption_by_default[].sse_algorithm = "AES256"  
 **AC-3** in public_access_block, where all four flags read true  
 **CM-6** in the four tags  
