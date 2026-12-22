@@ -96,3 +96,27 @@ aws s3api get-public-access-block  --profile default --bucket "$BUCKET"
 ---
 
 This module packages four components into a single unit: a KMS keyring, a customer-managed encryption key with automated rotation, the IAM binding granting the storage service access to the key, and a default-hardened bucket. Both dev and prod consumers invoke the module with distinct business configurations while inheriting an identical security posture.  
+ 
+ | Control | What it means in plain terms | Where the module enforces it |
+|---|---|---|
+| **SC-12** | You establish and own the encryption key, rather than letting the provider hold it. | `google_kms_key_ring` + `google_kms_crypto_key` |
+| **SC-13 / SC-28** | Data is encrypted at rest with that key (a CMEK), and the key rotates. | `encryption {}` block + `rotation_period` |
+| **AC-3** | Access is uniform and the public can't reach the bucket. | `uniform_bucket_level_access` + `public_access_prevention` |
+| **AU-11** | Records are retained for a set period. | `retention_policy` |
+| **CM-6** | Required labels are present and can't be dropped. | merged `labels` |
+
+```
+                          consumer: dev                consumer: prod
+                                │                            │
+                                ▼                            ▼
+                  ┌──────────────────────────────────────────────┐
+                  │        module: compliant-gcs-bucket           │
+                  │   KMS keyring ─▶ crypto key (rotates, SC-12/13)│
+                  │                      │ encrypter              │
+                  │                      ▼                        │
+                  │            hardened GCS bucket                 │
+                  │   uniform access · CMEK · versioning ·        │
+                  │   retention · required labels · public block  │
+                  └──────────────────────────────────────────────┘
+```
+
