@@ -107,8 +107,9 @@ This lab, proves the following **NIST 800-53** controls:
 | **AU-11** | Records are retained for a set period. | `retention_policy` |
 | **CM-6** | Required labels are present and can't be dropped. | merged `labels` |
 
+### What we're building:  
+
 ```
-### What we're building: 
                           consumer: dev                consumer: prod
                                 │                            │
                                 ▼                            ▼
