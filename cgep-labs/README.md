@@ -43,5 +43,5 @@ In **NIST SP 800-53, CM-6 (Configuration Settings)** requires organizations to e
 
 ### Lab 1 Summary  
 
-_notes to follow_  
+
 
