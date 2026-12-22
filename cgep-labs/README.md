@@ -88,8 +88,10 @@ aws s3api get-public-access-block  --profile default --bucket "$BUCKET"
 **Bottom line:** we now have machine-readable compliance evidence.  
 
 ---
-### Building Your First Compliant Resource (AWS S3)  
+### Terraform Modules for Compliance (GCP)  
 
-##### The goal: A single S3 bucket that satisfies five real NIST 800-53 controls, plus machine-readable proof that it does.  
+##### The goal: Write one module, deploy it to both dev and prod, and verify the same controls hold across different settings.  
 
-##### The brief: Using Terraform, you’ll stand up a baseline-secured S3 bucket and a separate logging bucket to capture access activity, then save an evidence artifact confirming compliance. Unlike a screenshot, system-generated proof gives reviewers tamper-resistant assurance.
+##### The brief: In this lab, we will establish a standardized pattern on GCP. The key shift is moving away from deploying standalone buckets to deploying a reusable module that provisions them instead, ensuring the security baseline is enforced internally where end users cannot override it.  
+---
+
