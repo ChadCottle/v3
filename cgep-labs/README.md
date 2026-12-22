@@ -58,8 +58,8 @@ terraform apply -auto-approve tfplan
 ```  
 
 ```
-<font color="green">Apply complete! Resources: 11 added, 0 changed, 0 destroyed.</font>  
-
+$$\color{green}{\textsf{Apply complete! Resources: 11 added, 0 changed, 0 destroyed.}}$$  
+  
 Outputs:  
 
 bucket_arn = "arn:aws:s3:::cgep-lab-dev-data-XXXXXXXX"  
