@@ -57,8 +57,8 @@ terraform plan -out=tfplan -var="project_name=cgep-lab" -var="environment=dev"
 terraform apply -auto-approve tfplan
 ```  
 
-```diff
-+Apply complete! Resources: 11 added, 0 changed, 0 destroyed.  
+```
+<font color="green">Apply complete! Resources: 11 added, 0 changed, 0 destroyed.</font>  
 
 Outputs:  
 
