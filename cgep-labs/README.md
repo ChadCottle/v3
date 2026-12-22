@@ -59,11 +59,10 @@ terraform apply -auto-approve tfplan
 
 $\color{green}{\textsf{Apply complete! Resources: 11 added, 0 changed, 0 destroyed.}}$  
 
-```
 Outputs:  
 
 bucket_arn = "arn:aws:s3:::cgep-lab-dev-data-XXXXXXXX"  
 bucket_name = "cgep-lab-dev-data-XXXXXXXX"  
 encryption_algorithm = "AES256"  
 log_bucket_arn = "arn:aws:s3:::cgep-lab-dev-logs-XXXXXXXX"  
-```
+
