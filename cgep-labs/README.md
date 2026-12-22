@@ -7,7 +7,7 @@
 ##### The brief: Using Terraform, you’ll stand up a baseline-secured S3 bucket and a separate logging bucket to capture access activity, then save an evidence artifact confirming compliance. Unlike a screenshot, system-generated proof gives reviewers tamper-resistant assurance.  
 
 ---  
-This simple lab, proves the following **NIST 800-53** controls:  
+This lab, proves the following **NIST 800-53** controls:  
 
 | Control | What it means in plain terms | Where it lives in your code |
 |---|---|---|
@@ -96,6 +96,8 @@ aws s3api get-public-access-block  --profile default --bucket "$BUCKET"
 ---
 
 This module packages four components into a single unit: a KMS keyring, a customer-managed encryption key with automated rotation, the IAM binding granting the storage service access to the key, and a default-hardened bucket. Both dev and prod consumers invoke the module with distinct business configurations while inheriting an identical security posture.  
+
+This lab, proves the following **NIST 800-53** controls:  
  
  | Control | What it means in plain terms | Where the module enforces it |
 |---|---|---|
