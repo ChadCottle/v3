@@ -109,14 +109,14 @@ This module packages four components into a single unit: a KMS keyring, a custom
                           consumer: dev                consumer: prod
                                 │                            │
                                 ▼                            ▼
-                  ┌──────────────────────────────────────────────┐
-                  │        module: compliant-gcs-bucket           │
+                  ┌─────────────────────────────────────────────--─┐
+                  │        module: compliant-gcs-bucket            │
                   │   KMS keyring ─▶ crypto key (rotates, SC-12/13)│
-                  │                      │ encrypter              │
-                  │                      ▼                        │
+                  │                      │ encrypter               │
+                  │                      ▼                         │
                   │            hardened GCS bucket                 │
-                  │   uniform access · CMEK · versioning ·        │
-                  │   retention · required labels · public block  │
-                  └──────────────────────────────────────────────┘
+                  │   uniform access · CMEK · versioning ·         │
+                  │   retention · required labels · public block   │
+                  └──────────────────────────────────────────────--┘
 ```
 
