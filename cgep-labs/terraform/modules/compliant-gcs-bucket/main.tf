@@ -83,14 +83,14 @@ terraform {
 }
 
 provider "google" {
-  project = "your-gcp-project"
+  project = "grce2026"
   region  = "us-central1"
 }
 
 module "data_bucket" {
   source = "../../modules/compliant-gcs-bucket"
 
-  gcp_project        = "your-gcp-project"
+  gcp_project        = "grce2026"
   project_label      = "cgep-lab"
   environment        = "dev"
   retention_days     = 30
