@@ -125,4 +125,5 @@ This lab, proves the following **NIST 800-53** controls:
 ```
 
 #### What is a module?  
+At its core, a Terraform module is a directory organized around a clear interface—inputs (variables.tf), outputs (outputs.tf), and implementation logic (main.tf). While the body determines which settings remain fixed, the interface defines what consumers are permitted to customize. From a compliance standpoint, you hardcode the security baseline in the body and expose only business parameters. Consumers can adjust values like environment or retention period, but disabling encryption isn't possible because it is never exposed as an option.  
 
