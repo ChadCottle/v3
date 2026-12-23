@@ -127,3 +127,13 @@ This lab, proves the following **NIST 800-53** controls:
 #### What is a module?  
 At its core, a Terraform module is a directory organized around a clear interface—inputs (variables.tf), outputs (outputs.tf), and implementation logic (main.tf). While the body determines which settings remain fixed, the interface defines what consumers are permitted to customize. From a compliance standpoint, you hardcode the security baseline in the body and expose only business parameters. Consumers can adjust values like environment or retention period, but disabling encryption isn't possible because it is never exposed as an option.  
 
+#### What is a consumer?  
+In the context of Terraform and Infrastructure as Code (IaC), a consumer is any team, application, environment (like dev or prod), or root configuration that calls and uses a module you built.  
+
+Think of it as a producer-consumer relationship:  
+
+**The Producer (Module Author)**: Writes the module and decides what is locked down in main.tf (the security baseline) versus what is exposed in variables.tf (the interface).  
+
+**The Consumer (Module Caller)**: Uses a module { ... } block in their own Terraform code to deploy that resource. They pass in values for the allowed business settings (like environment = "prod" or retention_days = 90), without needing to write—or being able to bypass—the underlying security controls.  
+
+
