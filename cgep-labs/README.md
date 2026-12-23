@@ -136,4 +136,5 @@ Think of it as a producer-consumer relationship:
 
 **The Consumer (Module Caller)**: Uses a `module { ... }` block in their own Terraform code to deploy that resource. They pass in values for the allowed business settings (like `environment = "prod"` or `retention_days = 90`), without needing to write—or being able to bypass—the underlying security controls.  
 
+**main.tf**: The primary compliance control lives in effective_labels = merge(var.labels, local.required_labels). While consumers may supply additional tags through var.labels, the four mandatory compliance labels are merged last and take precedence—allowing additions while preventing removal or override. This additive-only asymmetry is a foundational pattern for encoding controls within a reusable module.  
 
