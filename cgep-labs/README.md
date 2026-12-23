@@ -138,3 +138,6 @@ Think of it as a producer-consumer relationship:
 
 **main.tf**: The primary compliance control lives in `effective_labels = merge(var.labels, local.required_labels)`. While consumers may supply additional tags through `var.labels`, the four mandatory compliance labels are merged last and take precedence—allowing additions while preventing removal or override. This additive-only asymmetry is a foundational pattern for encoding controls within a reusable module.  
 
+In the Prod consumer section we are issuing plan only, not apply. "A 365-day retention lock is real, and you don't want a bucket you can't delete for a year sitting in a lab account."  
+
+
