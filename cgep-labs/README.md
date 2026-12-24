@@ -168,4 +168,21 @@ kms_key_id = "projects/grce2026/locations/us-central1/keyRings/dev-data--cyberle
 
 This block is the **SC-12 / SC-13 / SC-28 / AC-3 / CM-6 / AU-11** attestation in machine-readable form. It came out of the system; nobody typed it by hand.  
 
+**The Evidence Test**  
+This is the line that fails:  
+`retention_days     = 30 # FAILS: prod requires >= 365`  
 
+It produces this error:  
+```
+Error: Invalid value for variable
+
+  var.environment is "prod"
+  var.retention_days is 30
+
+retention_days must be >= 365 when environment == "prod".
+```
+
+Notice the shift here: the compliance check triggered at terraform plan, prior to provisioning any infrastructure, and returned actionable feedback the developer can resolve independently without opening a ticket or waiting on a manual review. This illustrates the difference between compliance as a downstream gate and compliance integrated directly into everyday developer tooling.  
+
+Verify if via GCP CLI and capture evidence.  
+---
