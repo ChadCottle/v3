@@ -106,7 +106,7 @@ output "kms_key_id" { value = module.data_bucket.kms_key_id }
 module "data_bucket" {
   source = "../../modules/compliant-gcs-bucket"
 
-  gcp_project        = "your-gcp-project"
+  gcp_project        = "grce2026"
   project_label      = "cgep-lab"
   environment        = "prod"
   retention_days     = 365
