@@ -184,5 +184,5 @@ retention_days must be >= 365 when environment == "prod".
 
 Notice the shift here: the compliance check triggered at terraform plan, prior to provisioning any infrastructure, and returned actionable feedback the developer can resolve independently without opening a ticket or waiting on a manual review. This illustrates the difference between compliance as a downstream gate and compliance integrated directly into everyday developer tooling.  
 
-Verify if via GCP CLI and capture evidence.  
+Verify it via GCP CLI and capture evidence.  
 ---
