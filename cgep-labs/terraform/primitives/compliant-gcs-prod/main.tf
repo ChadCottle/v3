@@ -7,5 +7,5 @@ module "data_bucket" {
   project_label      = "cgep-lab"
   environment        = "prod"
   retention_days     = 365
-  bucket_name_suffix = "prod-data-001" # use your personal suffix, e.g. prod-data-<your-initials>
+  bucket_name_suffix = "prod-data-cyberlemmy-001" # use your personal suffix, e.g. prod-data-<your-initials>
 }
