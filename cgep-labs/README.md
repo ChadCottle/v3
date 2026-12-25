@@ -140,7 +140,7 @@ Think of it as a producer-consumer relationship:
 
 In the Prod consumer section we are issuing plan only, not apply. "A 365-day retention lock is real, and you don't want a bucket you can't delete for a year sitting in a lab account."  
 
- ***Apply dev and Plan prod**  
+ **Apply dev and Plan prod**  
  ```
  # from the repo root
 cd terraform/primitives/compliant-gcs
