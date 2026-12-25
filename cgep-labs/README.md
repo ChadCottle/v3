@@ -171,7 +171,7 @@ kms_key_id = "projects/grce2026/locations/us-central1/keyRings/dev-data--cyberle
 
 This block is the **SC-12 / SC-13 / SC-28 / AC-3 / CM-6 / AU-11** attestation in machine-readable form. It came out of the system; nobody typed it by hand.  
 
-**The Evidence Test**  
+**The Negative Test**  
 This is the line that fails:  
 `retention_days     = 30 # FAILS: prod requires >= 365`  
 
