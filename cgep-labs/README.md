@@ -187,6 +187,9 @@ retention_days must be >= 365 when environment == "prod".
 
 Notice the shift here: the compliance check triggered at terraform plan, prior to provisioning any infrastructure, and returned actionable feedback the developer can resolve independently without opening a ticket or waiting on a manual review. This illustrates the difference between compliance as a downstream gate and compliance integrated directly into everyday developer tooling.  
 
-Verify it via GCP CLI and capture evidence.  
+Verify it from the "outside" via GCP CLI and capture evidence.  
+
+### Future Labs and Capstone  
+Reusable modules allow the capstone infrastructure to scale while maintaining a consistent security baseline. In the capstone, you will package your KMS and S3 hardening as a module so both dev and prod inherit the same controls, applying the pattern practiced here. In Chapter 3, your Rego policies will read the compliance_attestation output and reject plans that fail to produce it. In Chapter 6, the compliant-gcs-bucket OSCAL component will reference this module path as its implementation and the resulting attestation JSON as supporting evidence. Build one module, enforce it once, and cite it across the entire lifecycle.  
 
 ---
