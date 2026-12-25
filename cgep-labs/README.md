@@ -138,9 +138,12 @@ Think of it as a producer-consumer relationship:
 
 **main.tf**: The primary compliance control lives in `effective_labels = merge(var.labels, local.required_labels)`. While consumers may supply additional tags through `var.labels`, the four mandatory compliance labels are merged last and take precedence—allowing additions while preventing removal or override. This additive-only asymmetry is a foundational pattern for encoding controls within a reusable module.  
 
+**dev consumer**
 In the Prod consumer section we are issuing plan only, not apply. "A 365-day retention lock is real, and you don't want a bucket you can't delete for a year sitting in a lab account."  
 
  **Apply dev and Plan prod**  
+ It is easy to confuse _module outputs_ with _consumer outputs_. While the module defines an output named **compliance_attestation**, the consumer re-exports it under its own chosen identifier—in this case, **attestation**. Running terraform output queries the consumer's root output name (attestation) rather than the module's internal name. Both reference the exact same value; only the label changes based on your directory context.  
+
  ```
  # from the repo root
 cd terraform/primitives/compliant-gcs
