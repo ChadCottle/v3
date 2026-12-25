@@ -233,5 +233,6 @@ cgep-labs/
 
 The vault we are building in this lab is not a throwaway. It is the same evidence vault the capstone uses.  
 
+### Lab 3 Summary  
 
 
