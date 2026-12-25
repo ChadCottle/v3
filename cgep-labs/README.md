@@ -199,9 +199,19 @@ In Chapter 6, the compliant-gcs-bucket OSCAL component will reference this modul
 **Bottom Line**: Build one module, enforce it once, and cite it across the entire lifecycle.  
 
 ---
-### Building Your First Compliant Resource (AWS S3)  
+### IaC as Compliance Evidence (AWS)    
 
-##### The goal: A single S3 bucket that satisfies five real NIST 800-53 controls, plus machine-readable proof that it does.  
+##### The goal: The previous labs were about building things correctly, this one is about making the record of that correctness tamper-resistant.  
 
-##### The brief: Using Terraform, you’ll stand up a baseline-secured S3 bucket and a separate logging bucket to capture access activity, then save an evidence artifact confirming compliance. Unlike a screenshot, system-generated proof gives reviewers tamper-resistant assurance.  
+##### The brief: Building compliant resources is only half the job; this lab focuses on generating verifiable proof that endures long after the deployment context is forgotten. We'll provision an immutable storage vault that prevents deletion and write a script to capture, hash, and archive oour Terraform workspace evidence.  
+
+---
+
+An AWS console screenshot provides only point-in-time anecdotal evidence. In contrast, a Terraform plan committed to Git, peer-reviewed in a pull request, and archived in an immutable vault establishes a verifiable record: what was deployed, who approved it and when, and proof that the artifact remains unchanged. Auditors evaluate evidence against three core properties—which you'll reference throughout this course:  
+
+-Integrity: confirmation that the evidence has not been tampered with.  
+-Attribution: clear ownership showing who produced it.  
+-Reproducibility: the ability for an independent party to regenerate or re-verify it.  
+
+Code-as-evidence satisfies all three requirements; a screenshot satisfies none. In this lab, you'll build the automation that produces all three by default.
 
