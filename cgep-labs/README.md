@@ -209,9 +209,9 @@ In Chapter 6, the compliant-gcs-bucket OSCAL component will reference this modul
 
 An AWS console screenshot provides only point-in-time anecdotal evidence. In contrast, a Terraform plan committed to Git, peer-reviewed in a pull request, and archived in an immutable vault establishes a verifiable record: what was deployed, who approved it and when, and proof that the artifact remains unchanged. Auditors evaluate evidence against three core properties—which you'll reference throughout this course:  
 
--Integrity: confirmation that the evidence has not been tampered with.  
--Attribution: clear ownership showing who produced it.  
--Reproducibility: the ability for an independent party to regenerate or re-verify it.  
+- Integrity: confirmation that the evidence has not been tampered with.  
+- Attribution: clear ownership showing who produced it.  
+- Reproducibility: the ability for an independent party to regenerate or re-verify it.  
 
 Code-as-evidence satisfies all three requirements; a screenshot satisfies none. In this lab, you'll build the automation that produces all three by default.
 
