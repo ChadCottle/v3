@@ -207,11 +207,31 @@ In Chapter 6, the compliant-gcs-bucket OSCAL component will reference this modul
 
 ---
 
-An AWS console screenshot provides only point-in-time anecdotal evidence. In contrast, a Terraform plan committed to Git, peer-reviewed in a pull request, and archived in an immutable vault establishes a verifiable record: what was deployed, who approved it and when, and proof that the artifact remains unchanged. Auditors evaluate evidence against three core properties—which you'll reference throughout this course:  
+An AWS console screenshot provides only point-in-time anecdotal evidence. In contrast, a Terraform plan committed to Git, peer-reviewed in a pull request, and archived in an immutable vault establishes a verifiable record: what was deployed, who approved it and when, and proof that the artifact remains unchanged. Auditors evaluate evidence against three core properties—which we'll reference throughout this course:  
 
-- Integrity: confirmation that the evidence has not been tampered with.  
-- Attribution: clear ownership showing who produced it.  
-- Reproducibility: the ability for an independent party to regenerate or re-verify it.  
+- **Integrity**: confirmation that the evidence has not been tampered with.  
+- **Attribution**: clear ownership showing who produced it.  
+- **Reproducibility**: the ability for an independent party to regenerate or re-verify it.  
 
-Code-as-evidence satisfies all three requirements; a screenshot satisfies none. In this lab, you'll build the automation that produces all three by default.
+Code-as-evidence satisfies all three requirements; a screenshot satisfies none. In this lab, we'll build the automation that produces all three by default.  
+
+### What we're building:  
+```
+cgep-labs/
+├── terraform/
+│   └── primitives/
+│       └── evidence-vault/     ← the Object Lock vault (you build this here)
+│           ├── main.tf
+│           ├── variables.tf
+│           └── outputs.tf
+├── scripts/
+│   └── capture-evidence.sh     ← the capture script (you write this here)
+└── evidence/
+    └── lab-2-5/
+        └── receipt.json        ← the upload receipt you record
+```
+
+The vault we are building in this lab is not a throwaway. It is the same evidence vault the capstone uses.  
+
+
 
