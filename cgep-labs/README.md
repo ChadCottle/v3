@@ -124,6 +124,8 @@ This lab, proves the following **NIST 800-53** controls:
                   └──────────────────────────────────────────────--┘
 ```
 
+### Lab 2 Summary  
+
 #### What is a module?  
 At its core, a Terraform module is a directory organized around a clear interface—inputs (variables.tf), outputs (outputs.tf), and implementation logic (main.tf). While the body determines which settings remain fixed, the interface defines what consumers are permitted to customize. From a compliance standpoint, you hardcode the security baseline in the body and expose only business parameters. Consumers can adjust values like environment or retention period, but disabling encryption isn't possible because it is never exposed as an option.  
 
@@ -190,6 +192,15 @@ Notice the shift here: the compliance check triggered at terraform plan, prior t
 Verify it from the "outside" via GCP CLI and capture evidence.  
 
 ### Future Labs and Capstone  
-Reusable modules allow the capstone infrastructure to scale while maintaining a consistent security baseline. In the capstone, you will package your KMS and S3 hardening as a module so both dev and prod inherit the same controls, applying the pattern practiced here. In Chapter 3, your Rego policies will read the compliance_attestation output and reject plans that fail to produce it. In Chapter 6, the compliant-gcs-bucket OSCAL component will reference this module path as its implementation and the resulting attestation JSON as supporting evidence. Build one module, enforce it once, and cite it across the entire lifecycle.  
+Reusable modules allow the capstone infrastructure to scale while maintaining a consistent security baseline. In the capstone, we will package our KMS and S3 hardening as a module so both dev and prod inherit the same controls, applying the pattern practiced here.  
+In Chapter 3, your Rego policies will read the compliance_attestation output and reject plans that fail to produce it.  
+In Chapter 6, the compliant-gcs-bucket OSCAL component will reference this module path as its implementation and the resulting attestation JSON as supporting evidence. 
+
+**Bottom Line**: Build one module, enforce it once, and cite it across the entire lifecycle.  
 
 ---
+### Building Your First Compliant Resource (AWS S3)  
+
+##### The goal: A single S3 bucket that satisfies five real NIST 800-53 controls, plus machine-readable proof that it does.  
+
+##### The brief: Using Terraform, you’ll stand up a baseline-secured S3 bucket and a separate logging bucket to capture access activity, then save an evidence artifact confirming compliance. Unlike a screenshot, system-generated proof gives reviewers tamper-resistant assurance. 
