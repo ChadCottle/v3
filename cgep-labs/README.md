@@ -266,7 +266,7 @@ We receive `receipt.json` that goes to our evidence folder.
 **Note:** Retain the `version_id`, as it serves as the immutable reference to this specific evidence artifact. Any downstream link—such as the evidence citation in the OSCAL component (from later labs)—will point directly to `s3://VAULT/KEY?versionId=...`.  
 
 Next, we'll verify retention.  
-````
+```
 aws s3api get-object-retention \
   --bucket "$VAULT" --key runs/test-001/bundle.tar.gz --profile default
 ```
@@ -280,6 +280,7 @@ Expected results:
 }
 ```
 
+Retention was not configured manually; the bucket's default policy applied it automatically at upload time. In production, this ensures evidence is protected by default rather than relying on manual intervention that could be overlooked.  
 
 
 
