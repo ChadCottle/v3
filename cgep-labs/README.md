@@ -263,7 +263,24 @@ bash scripts/capture-evidence.sh \
 We receive `receipt.json` that goes to our evidence folder.  
 `{"run_id":"test-001","vault":"cgep-lab-grc-evidence-vault-5945b823","key":"runs/test-001/bundle.tar.gz","version_id":"I0Nd_uSuaw7O_GZPupHtZ01H5nSQARtk","captured_at_utc":"2026-12-26T18:45:30Z"}`  
 
-**Note:**
+**Note:** Retain the `version_id`, as it serves as the immutable reference to this specific evidence artifact. Any downstream link—such as the evidence citation in the OSCAL component (from later labs)—will point directly to `s3://VAULT/KEY?versionId=...`.  
+
+Next, we'll verify retention.  
+````
+aws s3api get-object-retention \
+  --bucket "$VAULT" --key runs/test-001/bundle.tar.gz --profile default
+```
+Expected results:
+```
+{
+  "Retention": {
+    "Mode": "GOVERNANCE",
+    "RetainUntilDate": "<retain-until-utc>"
+  }
+}
+```
+
+
 
 
 
