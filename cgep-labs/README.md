@@ -235,4 +235,4 @@ The vault we are building in this lab is not a throwaway. It is the same evidenc
 
 ### Lab 3 Summary  
 
-
+Start by redeploying the compliant s3 bucket from Lab 1 as this will give us a real workspace to capture from.  
