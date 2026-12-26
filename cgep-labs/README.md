@@ -308,7 +308,10 @@ With Cosign installed, we can apply a cryptographic signature to the artifact(s)
 
 Download the file to disk first (`/tmp`)  
 ```
-aws s3 cp s3://$VAULT/runs/test-001/bundle.tar.gz /tmp/bundle-test-001.tar.gz
+# from cgep-labs root  
+aws s3 cp s3://$VAULT/runs/test-001/bundle.tar.gz /tmp/bundle-test-001.tar.gz  
+
+mv bundle.sig.bundle evidence/lab-2-5/bundle.sig.bundle  
 ```
 
 ```
@@ -317,5 +320,45 @@ COSIGN_EXPERIMENTAL=1 cosign sign-blob \
   /tmp/bundle-test-001.tar.gz
 aws s3 cp bundle.sig.bundle "s3://$VAULT/runs/test-001/bundle.sig.bundle" --profile default
 ```
+
+**Cleanup**  
+Two environments are currently active: the evidence vault and the redployed Lab 1 workspace. After committing our evidence, decommission both in sequence. Start by emptying and destroying the vault. Because it uses GOVERNANCE mode, we can bypass retention to remove it; in COMPLIANCE mode, deletion would be blocked—precisely as intended.  
+
+```
+cd terraform/primitives/evidence-vault
+
+# capture the current version's ID directly from S3, instead of copy-pasting it
+VERSION_ID=$(aws s3api list-object-versions --bucket "$VAULT" \
+  --prefix runs/test-001/bundle.tar.gz \
+  --query "Versions[?IsLatest].VersionId | [0]" --output text --profile default)
+
+aws s3api delete-object --bucket "$VAULT" --key runs/test-001/bundle.tar.gz \
+  --version-id "$VERSION_ID" --bypass-governance-retention --profile default
+
+# remove any delete markers
+aws s3api list-object-versions --bucket "$VAULT" --profile default \
+  --query "[Versions[],DeleteMarkers[]][].{Key:Key,VersionId:VersionId}" --output text \
+  | while read -r key version; do
+      aws s3api delete-object --bucket "$VAULT" --key "$key" \
+        --version-id "$version" --bypass-governance-retention --profile default
+    done
+
+terraform destroy -auto-approve
+```
+
+The destroy the redeployed buckets.  
+```
+cd ../compliant-s3
+# empty the buckets first (see Lab 2.3 cleanup), then:
+terraform destroy -auto-approve   # environment=dev project_name=cgep-lab
+
+---
+### Building Your First Compliant Resource (AWS S3)  
+
+##### The goal: A single S3 bucket that satisfies five real NIST 800-53 controls, plus machine-readable proof that it does.  
+
+##### The brief: Using Terraform, you’ll stand up a baseline-secured S3 bucket and a separate logging bucket to capture access activity, then save an evidence artifact confirming compliance. Unlike a screenshot, system-generated proof gives reviewers tamper-resistant assurance.  
+
+
 
 
