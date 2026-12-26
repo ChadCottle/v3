@@ -244,7 +244,7 @@ It all boils down to one Bash script. It reads your workspace, puts together a m
 
 From the lab instructions: "You don't need to understand every line, but the shape is worth knowing. It collects the plan, the state, the git commit, and the Terraform version; it computes a SHA-256 of each so any later change is detectable; it tars them into one bundle; it uploads that bundle to the vault; and it prints a single-line JSON receipt with the `version_id` that uniquely identifies what it just stored. The `set -euo pipefail` and the trap at the top mean a partial failure cleans up after itself rather than leaving junk behind."  
 
-Apply the vault and grab its name. Then run the capture against the compliant-s3 workspace we redeployed.  
+Apply the evidence vault and grab its name. Then run the capture against the compliant-s3 workspace we redeployed.  
 
 ```
 # from the repo root
@@ -257,9 +257,13 @@ bash scripts/capture-evidence.sh \
   --workspace terraform/primitives/compliant-s3 \
   --run-id    test-001 \
   --vault     "$VAULT" \
-  --profile   default
+  --profile   default > evidence/lab2-5/receipt.json #capture in code as .json
 ```
 
+We receive `receipt.json` that goes to our evidence folder.  
+`{"run_id":"test-001","vault":"cgep-lab-grc-evidence-vault-5945b823","key":"runs/test-001/bundle.tar.gz","version_id":"I0Nd_uSuaw7O_GZPupHtZ01H5nSQARtk","captured_at_utc":"2026-12-26T18:45:30Z"}`  
+
+**Note:**
 
 
 
