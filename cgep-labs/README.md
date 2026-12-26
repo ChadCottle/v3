@@ -237,5 +237,7 @@ The vault we are building in this lab is not a throwaway. It is the same evidenc
 
 Start by redeploying the compliant s3 bucket from Lab 1 as this will give us a real workspace to capture from.  And then we'll build the evidence vault with **Object Lock**. Object Lock cannot be added to a bucket so we add at creation time. With `COMPLIANCE` mode enabled, anything that lands in the bucket cannot be deleted by anyone (including root) until its retention period has expired. For the labs we are using `GOVERNANCE` mode which we can destroy/delete later using `--bypass-governance-retention`.  
 
+**capture-evidence.sh**  
+It all boils down to one Bash script. It reads your workspace, puts together a manifest of hashes, pushes the bundle to the vault, and spits out a neat one-line JSON receipt that your pipeline can grab later.  
 
 
