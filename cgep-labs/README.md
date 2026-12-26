@@ -303,8 +303,13 @@ We see the following result:
 
 **The Takeaway:** The denial itself constitutes proof. The key takeaway extends beyond the S3 Object Lock feature: your evidence is now shielded from silent tampering—even by a privileged administrator with an incentive to alter or remove it. Both the auditor reviewing the vault and the pipeline archiving to it depend on that `Access Denied` response; it is the technical mechanism that underpins chain of custody.  
 
-**Sign the bundle with Cosign**
+**Sign the bundle with Cosign**  
 With Cosign installed, we can apply a cryptographic signature to the artifact(s). Keyless signing leverages Sigstore's public infrastructure: local runs authenticate through your browser, while CI environments (Lab 4.4) use a GitHub token automatically.  
+
+Download the file to disk first (`/tmp`)  
+```
+aws s3 cp s3://$VAULT/runs/test-001/bundle.tar.gz /tmp/bundle-test-001.tar.gz
+```
 
 ```
 COSIGN_EXPERIMENTAL=1 cosign sign-blob \
