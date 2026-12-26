@@ -235,5 +235,7 @@ The vault we are building in this lab is not a throwaway. It is the same evidenc
 
 ### Lab 3 Summary  
 
-Start by redeploying the compliant s3 bucket from Lab 1 as this will give us a real workspace to capture from.  And then we'll build the evidence vault with **Object Lock**. Object Lock cannot be added to a bucket so we add at creation time. This means that anything that lands in the bucket cannot be deleted by anyone, including root when `COMPLIANCE` mode is enabled. For these labs we are using `GOVERNANCE` mode which we can destroy/delete later using `--bypass-governance-retention`.  
+Start by redeploying the compliant s3 bucket from Lab 1 as this will give us a real workspace to capture from.  And then we'll build the evidence vault with **Object Lock**. Object Lock cannot be added to a bucket so we add at creation time. With `COMPLIANCE` mode enabled, this means that anything that lands in the bucket cannot be deleted by anyone (including root) until its retention period has expired. For these labs we are using `GOVERNANCE` mode which we can destroy/delete later using `--bypass-governance-retention`.  
+
+
 
