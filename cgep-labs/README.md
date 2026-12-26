@@ -280,8 +280,37 @@ Expected results:
 }
 ```
 
-Retention was not configured manually; the bucket's default policy applied it automatically at upload time. In production, this ensures evidence is protected by default rather than relying on manual intervention that could be overlooked.  
+**Important Note:** Retention was not configured manually; the bucket's default policy applied it automatically at upload time. In production, this ensures evidence is protected by default rather than relying on manual intervention that could be overlooked.  
 
+#### The Destructive Test  
+We will try to delete the object we just uploaded.  
 
+```
+# capture the current version's ID directly from S3, instead of copy-pasting it
+VERSION_ID=$(aws s3api list-object-versions --bucket "$VAULT" \
+  --prefix runs/test-001/bundle.tar.gz \
+  --query "Versions[?IsLatest].VersionId | [0]" --output text --profile default)
+
+aws s3api delete-object \
+  --bucket "$VAULT" \
+  --key runs/test-001/bundle.tar.gz \
+  --version-id "$VERSION_ID" \
+  --profile default
+  ```
+
+We see the following result:  
+`aws: [ERROR]: An error occurred (AccessDenied) when calling the DeleteObject operation: Access Denied because object protected by object lock.`  
+
+**The Takeaway:** The denial itself constitutes proof. The key takeaway extends beyond the S3 Object Lock feature: your evidence is now shielded from silent tampering—even by a privileged administrator with an incentive to alter or remove it. Both the auditor reviewing the vault and the pipeline archiving to it depend on that `Access Denied` response; it is the technical mechanism that underpins chain of custody.  
+
+**Sign the bundle with Cosign**
+With Cosign installed, we can apply a cryptographic signature to the artifact(s). Keyless signing leverages Sigstore's public infrastructure: local runs authenticate through your browser, while CI environments (Lab 4.4) use a GitHub token automatically.  
+
+```
+COSIGN_EXPERIMENTAL=1 cosign sign-blob \
+  --yes --bundle bundle.sig.bundle \
+  /tmp/bundle-test-001.tar.gz
+aws s3 cp bundle.sig.bundle "s3://$VAULT/runs/test-001/bundle.sig.bundle" --profile default
+```
 
 
