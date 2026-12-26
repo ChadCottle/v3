@@ -351,7 +351,7 @@ The destroy the redeployed buckets.
 cd ../compliant-s3
 # empty the buckets first (see Lab 2.3 cleanup), then:
 terraform destroy -auto-approve   # environment=dev project_name=cgep-lab
-
+``` 
 ---
 ### Building Your First Compliant Resource (AWS S3)  
 
