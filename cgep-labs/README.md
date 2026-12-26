@@ -237,7 +237,29 @@ The vault we are building in this lab is not a throwaway. It is the same evidenc
 
 Start by redeploying the compliant s3 bucket from Lab 1 as this will give us a real workspace to capture from.  And then we'll build the evidence vault with **Object Lock**. Object Lock cannot be added to a bucket so we add at creation time. With `COMPLIANCE` mode enabled, anything that lands in the bucket cannot be deleted by anyone (including root) until its retention period has expired. For the labs we are using `GOVERNANCE` mode which we can destroy/delete later using `--bypass-governance-retention`.  
 
+Create: `main.tf`, `variable.tf` and `outputs.tf`. 
+
 **capture-evidence.sh**  
 It all boils down to one Bash script. It reads your workspace, puts together a manifest of hashes, pushes the bundle to the vault, and spits out a neat one-line JSON receipt that your pipeline can grab later.  
+
+From the lab instructions: "You don't need to understand every line, but the shape is worth knowing. It collects the plan, the state, the git commit, and the Terraform version; it computes a SHA-256 of each so any later change is detectable; it tars them into one bundle; it uploads that bundle to the vault; and it prints a single-line JSON receipt with the `version_id` that uniquely identifies what it just stored. The `set -euo pipefail` and the trap at the top mean a partial failure cleans up after itself rather than leaving junk behind."  
+
+Apply the vault and grab its name. Then run the capture against the compliant-s3 workspace we redeployed.  
+
+```
+# from the repo root
+cd terraform/primitives/evidence-vault
+terraform init && terraform apply -auto-approve
+VAULT=$(terraform output -raw vault_name)
+cd ../../..   # back to the repo root
+
+bash scripts/capture-evidence.sh \
+  --workspace terraform/primitives/compliant-s3 \
+  --run-id    test-001 \
+  --vault     "$VAULT" \
+  --profile   default
+```
+
+
 
 
