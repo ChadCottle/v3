@@ -362,7 +362,8 @@ terraform destroy -auto-approve   # environment=dev project_name=cgep-lab
 
 ---
 ### Rego Sidequest    
-[Read Rego Sidequest](rego-sidequest.md)
+
+We'll start with a brief [Rego Sidequest](rego-sidequest.md)
 
 
 ### What we're building: 
