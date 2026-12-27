@@ -34,3 +34,10 @@ Notice `input.resource_changes[_]` above—that is the biggest "aha" moment in R
 ## 4. Built-in set collection (`deny contains msg`)
 
 Instead of returning early on the first error, rules like `deny contains msg` collect *every* failing message into a set. If the set is empty after checking the whole `input` document, the plan passes. If it has one or more messages, tools like Conftest or OPA fail the check and print all violations at once.
+
+## Key Takeaways:
+
+- **Every line in the block is an AND.** The rule only fires when all conditions hold. If any line is false, this rule produces nothing.  
+- **`input` is the Terraform plan**, parsed into JSON. `input.planned_values.root_module.resources` is the list of resources Terraform intends to create. You're querying that structure.  
+- **An empty `deny` set means "compliant."** No messages, no violations. The whole game is writing rules that stay quiet on good infrastructure and speak up on bad.  
+
