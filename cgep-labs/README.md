@@ -346,19 +346,19 @@ aws s3api list-object-versions --bucket "$VAULT" --profile default \
 terraform destroy -auto-approve
 ```
 
-The destroy the redeployed buckets.  
+Then destroy the redeployed buckets.  
 ```
 cd ../compliant-s3
 # empty the buckets first (see Lab 2.3 cleanup), then:
 terraform destroy -auto-approve   # environment=dev project_name=cgep-lab
 ``` 
+
 ---
-### Building Your First Compliant Resource (AWS S3)  
+### Writing Compliance Policies in Rego (GCP)    
 
-##### The goal: A single S3 bucket that satisfies five real NIST 800-53 controls, plus machine-readable proof that it does.  
+##### The goal:  
 
-##### The brief: Using Terraform, you’ll stand up a baseline-secured S3 bucket and a separate logging bucket to capture access activity, then save an evidence artifact confirming compliance. Unlike a screenshot, system-generated proof gives reviewers tamper-resistant assurance.  
-
+##### The brief: 
 
 
 
