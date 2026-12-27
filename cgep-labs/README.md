@@ -361,6 +361,11 @@ terraform destroy -auto-approve   # environment=dev project_name=cgep-lab
 ##### The brief: This lab shifts from building infrastructure to enforcing controls as executable Policy as Code against Terraform plans. We'll translate prose requirements into deterministic checks—unit tests for compliance posture—with a brief Rego primer first so we can validate violations in under a second without manual review.  
 
 ---
+### Rego Sidequest    
+[Read Rego Sidequest](rego-sidequest.md)
 
+
+### What we're building: 
+```
 
 

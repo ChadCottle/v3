@@ -1,0 +1,35 @@
+# How Rego Works
+
+Rego is a **declarative query language** built for Open Policy Agent (OPA). Instead of writing step-by-step instructions for *how* to loop through data and check conditions (like in Python or Bash), you describe *what* must be true about a piece of JSON data—and Rego figures out how to evaluate it.
+
+Here is the core mental model for how it works:
+
+## 1. Everything is a JSON query (`input`)
+
+When OPA runs a policy, it loads the data you're checking (like a Terraform plan converted to JSON) into a global variable called `input`. Your Rego rules inspect paths inside `input` using dot notation—for example, `input.resource_changes`.
+
+## 2. Rules return values when *every line* is true
+
+Inside a rule body `{ ... }`, every statement is implicitly joined by a logical **AND**. If all lines evaluate to true (or successfully match data), the rule succeeds and produces its result. If any single line fails, that rule evaluation quietly stops and returns nothing.
+
+```rego
+deny contains msg if {
+    # 1. Grab any resource in the plan
+    resource := input.resource_changes[_]
+    # 2. Check its type
+    resource.type == "aws_s3_bucket"
+    # 3. Check if encryption is missing
+    not resource.change.after.server_side_encryption_configuration
+
+    # If all 3 above are true, emit this message:
+    msg := sprintf("S3 bucket '%s' is missing encryption", [resource.name])
+}
+```
+
+## 3. Implicit looping with `[_]`
+
+Notice `input.resource_changes[_]` above—that is the biggest "aha" moment in Rego. The underscore `_` acts as a wildcard that tells Rego: *"Run this rule against every item in the list, and return a match for each one that passes all the conditions."* You never write a `for` loop.
+
+## 4. Built-in set collection (`deny contains msg`)
+
+Instead of returning early on the first error, rules like `deny contains msg` collect *every* failing message into a set. If the set is empty after checking the whole `input` document, the plan passes. If it has one or more messages, tools like Conftest or OPA fail the check and print all violations at once.
