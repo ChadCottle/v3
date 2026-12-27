@@ -41,3 +41,15 @@ Instead of returning early on the first error, rules like `deny contains msg` co
 - **`input` is the Terraform plan**, parsed into JSON. `input.planned_values.root_module.resources` is the list of resources Terraform intends to create. You're querying that structure.  
 - **An empty `deny` set means "compliant."** No messages, no violations. The whole game is writing rules that stay quiet on good infrastructure and speak up on bad.  
 
+---
+## Putting the Pieces Together  
+
+**Rego is the language**, **OPA (Open Policy Agent) is the engine**, and **Conftest is a CLI wrapper** built on top of OPA for testing structured configuration files (like Terraform JSON plans, Kubernetes manifests, or Dockerfiles).  
+
+Layer	Role	Mental Model
+Rego	Language	The rules you write (deny contains msg if ...).
+OPA	Policy engine	The runtime/evaluator that loads input + Rego and computes results.
+Conftest	Runner / CLI wrapper	Opinionated front-end that reads config files, invokes OPA, formats failures, and sets CI exit codes.
+How they fit together in practice
+Using OPA directly (opa eval / opa test): Great for raw JSON queries, unit tests, embedding as a library, or custom API/admission-control workflows.
+Using Conftest (conftest test): Great in GitHub Actions or local pre-commit checks when you just want to point at tfplan.json and get pass/fail output without wiring up OPA flags yourself.
