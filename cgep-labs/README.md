@@ -393,3 +393,7 @@ cgep-labs/
     └── opa-test-results.json              ← filled in when you capture evidence
 ```
 
+### Lab 4 Summary  
+
+We will being issuing `plan` only and not applying anything. "This fixture has one compliant bucket and three broken ones, each broken in exactly one way, plus a firewall left wide open."  
+
