@@ -6,7 +6,7 @@ Here is the core mental model for how it works:
 
 ## 1. Everything is a JSON query (`input`)
 
-When OPA runs a policy, it loads the data you're checking (like a Terraform plan converted to JSON) into a global variable called `input`. Your Rego rules inspect paths inside `input` using dot notation—for example, `input.resource_changes`.
+When OPA runs a policy, it loads the data we're checking (like a Terraform plan converted to JSON) into a global variable called `input`. Our Rego rules inspect paths inside `input` using dot notation—for example, `input.resource_changes`.
 
 ## 2. Rules return values when *every line* is true
 
@@ -21,7 +21,8 @@ deny contains msg if {
     # 3. Check if encryption is missing
     not resource.change.after.server_side_encryption_configuration
 
-    # If all 3 above are true, emit this message:
+    # If all 3 above are true, print this message:
+    # Because in a deny rule, "true" means violation detected, not compliant
     msg := sprintf("S3 bucket '%s' is missing encryption", [resource.name])
 }
 ```
