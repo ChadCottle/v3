@@ -367,5 +367,19 @@ terraform destroy -auto-approve   # environment=dev project_name=cgep-lab
 
 ### What we're building: 
 ```
-
+cgep-labs/
+├── policies/
+│   ├── sc28_encryption.rego
+│   ├── ac3_no_public.rego
+│   ├── cm6_required_tags.rego
+│   ├── README.md
+│   └── tests/
+│       ├── sc28_encryption_test.rego
+│       ├── ac3_no_public_test.rego
+│       └── cm6_required_tags_test.rego
+├── terraform/primitives/policy-fixture/   ← plan-only test bed
+│   └── main.tf
+└── evidence/lab-3-3/
+    └── opa-test-results.json              ← filled in when you capture evidence
+```
 
