@@ -415,6 +415,13 @@ Two implementation details commonly cause confusion:
 - **Existence vs. value in** `has_cmek`: At plan time, a KMS key ID is frequently unknown until apply, so it is absent from the JSON. Asserting a populated string would produce false positives on compliant configurations. Instead, the rule verifies that the `encryption` block exists and is non-empty confirming intent at plan time while allowing the key value to resolve during apply.  
 
 **sc28_encytpion_test.rego**   
+This will find a fully compliant bucket and one that needs encryption.  
+
+**ac3_no_public.rego and ac3_no_public_test.rego**  
+Same routine as the above..build and plan, then test for compliance.  
+
+
+
 
 
 
