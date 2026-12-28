@@ -407,9 +407,11 @@ In `main.tf`:
 **Note:** The policies work entirely off plan.json so there is no need to issue `terraform apply`  
 
 **`sc28_encytpion.rego`**
-The # METADATA header serves as the GRC bridge in code form: it links the rule to SC-28, specifies the framework and severity, and documents remediation guidance. Because both automated tools and auditors can parse it, the policy functions as self-documenting evidence of the underlying control.
+The `# METADATA` header serves as the GRC bridge in code form: it links the rule to **SC-28**, specifies the framework and severity, and documents remediation guidance. Because both automated tools and auditors can parse it, the policy functions as self-documenting evidence of the underlying control.
 
-Two implementation details commonly cause confusion:
+Two implementation details commonly cause confusion:  
 
-- Duplicate-looking deny rules: The first rule evaluates resources declared at the root level, while the second traverses child_modules. Because Terraform places module-created resources (such as those from Lab 2.4) inside child_modules within the plan JSON, omitting recursion causes the policy to silently overlook them.
-- Existence vs. value in has_cmek: At plan time, a KMS key ID is frequently unknown until apply, so it is absent from the JSON. Asserting a populated string would produce false positives on compliant configurations. Instead, the rule verifies that the encryption block exists and is non-empty—confirming intent at plan time while allowing the key value to resolve during apply.
+- **Duplicate-looking** `deny` **rules:** The first rule evaluates resources declared at the root level, while the second traverses `child_modules`. Because Terraform places module-created resources (such as those from Lab 2) inside `child_modules` within the plan JSON, omitting recursion causes the policy to silently overlook them.
+- **Existence vs. value in** `has_cmek`: At plan time, a KMS key ID is frequently unknown until apply, so it is absent from the JSON. Asserting a populated string would produce false positives on compliant configurations. Instead, the rule verifies that the `encryption` block exists and is non-empty confirming intent at plan time while allowing the key value to resolve during apply.  
+
+
