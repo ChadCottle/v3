@@ -397,3 +397,11 @@ cgep-labs/
 
 We will being issuing `plan` only and not applying anything. "This fixture has one compliant bucket and three broken ones, each broken in exactly one way, plus a firewall left wide open."  
 
+- The first bucket (`good`) is fully compliant
+- The second bucket (`bad_no_cmek`) is missing encryption keys
+- The third bucket (`bad_public`) is open to the public
+- The fourth bucket (`bad_no_labels`) has no labels
+- And we have a fiewall (`open_ssh`) with SSH open to 0.0.0.0/0
+
+
+
