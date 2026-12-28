@@ -449,6 +449,10 @@ Expected:
 ]
 ```
 
+**The Takeaway:** Each non-compliant bucket triggers exactly one finding under the appropriate control, while the compliant bucket passes without noise. This is the expected behavior of a well-tuned policy library.  
+
+
+
 
 
 
