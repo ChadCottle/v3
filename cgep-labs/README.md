@@ -420,6 +420,12 @@ This will find a fully compliant bucket and one that needs encryption.
 **ac3_no_public.rego and ac3_no_public_test.rego**  
 Same routine as the above...build and plan, then test for compliance. We are specifically looking for buckets with ACLs that are open to the public and firewall rules that open up SSH and RDP to the Internet.  
 
+**cm6_required_tags.rego and cm6_required_tags_test.rego**  
+Run it back, but this time we're looking to make sure all items have the appropriate tags.  
+
+Now we'll test them:  
+`opa test -v policies/`  
+
 
 
 
