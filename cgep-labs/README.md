@@ -406,7 +406,7 @@ In `main.tf`:
 
 **Note:** The policies work entirely off plan.json so there is no need to issue `terraform apply`  
 
-**`sc28_encytpion.rego`**
+**`sc28_encytpion.rego`**  
 The `# METADATA` header serves as the GRC bridge in code form: it links the rule to **SC-28**, specifies the framework and severity, and documents remediation guidance. Because both automated tools and auditors can parse it, the policy functions as self-documenting evidence of the underlying control.
 
 Two implementation details commonly cause confusion:  
