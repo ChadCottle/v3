@@ -1,42 +1,28 @@
-# policies/sc28_encryption.rego
-# METADATA
-# title: SC-28 - Encryption at Rest (GCS)
-# description: "Every google_storage_bucket must encrypt at rest with a customer-managed encryption key (CMEK)."
-# custom:
-#   control_id: SC-28
-#   framework: nist-800-53
-#   severity: high
-#   remediation: "Add an encryption { default_kms_key_name = ... } block referencing a google_kms_crypto_key you control."
-package compliance.sc28
+# policies/tests/sc28_encryption_test.rego
+package compliance.sc28_test
 
 import rego.v1
+import data.compliance.sc28
 
-deny contains msg if {
-	some resource in input.planned_values.root_module.resources
-	resource.type == "google_storage_bucket"
-	not has_cmek(resource)
-	msg := sprintf(
-		"[SC-28] %s: missing customer-managed encryption key. Remediation: add encryption { default_kms_key_name = ... }.",
-		[resource.address],
-	)
+compliant_input := {"planned_values": {"root_module": {"resources": [{
+	"address": "google_storage_bucket.good",
+	"type": "google_storage_bucket",
+	"values": {
+		"name": "good",
+		"encryption": [{"default_kms_key_name": "projects/x/locations/us/keyRings/r/cryptoKeys/k"}],
+	},
+}]}}}
+
+noncompliant_input := {"planned_values": {"root_module": {"resources": [{
+	"address": "google_storage_bucket.bad",
+	"type": "google_storage_bucket",
+	"values": {"name": "bad", "encryption": []},
+}]}}}
+
+test_compliant_passes if { count(sc28.deny) == 0 with input as compliant_input }
+
+test_noncompliant_fails if {
+	some msg in sc28.deny with input as noncompliant_input
+	contains(msg, "SC-28")
+	contains(msg, "google_storage_bucket.bad")
 }
-
-# The same logic for module-wrapped buckets (recurse into child_modules).
-deny contains msg if {
-	some child in input.planned_values.root_module.child_modules
-	some resource in child.resources
-	resource.type == "google_storage_bucket"
-	not has_cmek(resource)
-	msg := sprintf(
-		"[SC-28] %s: missing customer-managed encryption key. Remediation: add encryption { default_kms_key_name = ... }.",
-		[resource.address],
-	)
-}
-
-has_cmek(resource) if {
-	count(resource.values.encryption) > 0
-	not empty_kms_key(resource.values.encryption[0])
-}
-
-empty_kms_key(enc) if enc.default_kms_key_name == ""
-empty_kms_key(enc) if enc.default_kms_key_name == null
