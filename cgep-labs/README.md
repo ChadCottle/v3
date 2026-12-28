@@ -403,5 +403,8 @@ We will being issuing `plan` only and not applying anything. "This fixture has o
 - The fourth bucket (`bad_no_labels`) has no labels
 - And we have a fiewall (`open_ssh`) with SSH open to 0.0.0.0/0
 
+**Note:** The policies work entirely off plan.json so there is no need to issue `terraform apply`  
+
+
 
 
