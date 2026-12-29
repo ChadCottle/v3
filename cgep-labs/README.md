@@ -460,7 +460,7 @@ Expected:
  
  "Every deny set comes back empty. That's the full developer feedback loop, start to finish, in under a minute and with no reviewer involved. That speed is the entire argument for Policy as Code."  
 
- 
+
 
 
 

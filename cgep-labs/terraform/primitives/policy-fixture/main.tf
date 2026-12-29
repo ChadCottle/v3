@@ -91,7 +91,7 @@ resource "google_compute_firewall" "open_ssh" {
   name          = "lab33-open-ssh"
   network       = google_compute_network.demo.name
   direction     = "INGRESS"
-  source_ranges = ["0.0.0.0/0"]
+  source_ranges = ["1.2.3.4/32"]
   allow {
     protocol = "tcp"
     ports    = ["22"]
