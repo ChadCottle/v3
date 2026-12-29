@@ -460,6 +460,14 @@ Expected:
  
  "Every deny set comes back empty. That's the full developer feedback loop, start to finish, in under a minute and with no reviewer involved. That speed is the entire argument for Policy as Code."  
 
+ We were not expecting this but it proves that it's working and we know exactly where to go to fix it. We've saved time and we don't even need to add a ticket for the engineering team to fix.  
+ ```
+ [
+  "[AC-3] google_storage_bucket.bad_public: bucket allows public access. Remediation: set uniform_bucket_level_access=true and public_access_prevention=\"enforced\"."
+]
+```
+
+
 
 
 
