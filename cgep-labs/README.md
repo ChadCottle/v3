@@ -451,6 +451,18 @@ Expected:
 
 **The Takeaway:** Each non-compliant bucket triggers exactly one finding under the appropriate control, while the compliant bucket passes without noise. This is the expected behavior of a well-tuned policy library.  
 
+**Next-steps:**
+ Add an encryption block to `bad_no_cmek`   
+ Lock down `bad_public`  
+ Add labels to `bad_no_labels` 
+ 
+ Regenerate plan.json and re-run the three evals.  
+ 
+ "Every deny set comes back empty. That's the full developer feedback loop, start to finish, in under a minute and with no reviewer involved. That speed is the entire argument for Policy as Code."  
+
+ 
+
+
 
 
 
