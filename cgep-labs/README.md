@@ -550,6 +550,14 @@ The `SC-28` and `AC-3` policies report a pass, but with zero actual coverage. Be
 
 This highlights the core principle of multi-cloud policy: control IDs like `SC-28` are portable, whereas hardcoded resource checks like `resource.type == "google_storage_bucket"` are not. While you could generalize each rule to span multiple clouds, writing per-cloud variants keeps the logic concise and maintainable. By sharing the same control IDs across variants, the policy library remains organized by compliance control rather than cloud provider.  
 
+**`sc28_ncryption_aws.rego`***  
+Unlike providers that embed encryption inside the bucket definition, AWS models it as a separate resource referencing the bucket. Because generated suffixes (such as `random_id`) make the bucket name unknown until apply, value-level fields appear as `null` in the plan JSON. To evaluate this accurately before deployment, the rule reads `configuration.root_module.resources[].expressions.bucket.references` for symbolic links like `aws_s3_bucket.primary.id`.  
+
+In short, the policy verifies that an encryption resource is wired to the bucket rather than comparing unresolved name strings.  
+
+
+
+
 
 
 
