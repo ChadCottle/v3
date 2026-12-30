@@ -553,8 +553,10 @@ This highlights the core principle of multi-cloud policy: control IDs like `SC-2
 **`sc28_ncryption_aws.rego`***  
 Unlike providers that embed encryption inside the bucket definition, AWS models it as a separate resource referencing the bucket. Because generated suffixes (such as `random_id`) make the bucket name unknown until apply, value-level fields appear as `null` in the plan JSON. To evaluate this accurately before deployment, the rule reads `configuration.root_module.resources[].expressions.bucket.references` for symbolic links like `aws_s3_bucket.primary.id`.  
 
-In short, the policy verifies that an encryption resource is wired to the bucket rather than comparing unresolved name strings.  
+In short, the policy verifies that an encryption resource is wired to the bucket rather than comparing unresolved name strings.   
 
+**ac3_no_public_aws.rego**  
+This one is stricter than the GCP version: it requires the public-access-block resource to exist and all four of its flags to be true.  
 
 
 
