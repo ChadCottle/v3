@@ -497,16 +497,22 @@ cgep-labs/
     └── conftest-fail.json            ← filled in when you run the gate
 ```
 
+### Lab 5 Summary  
 
+We'll scaffold the lab but we will not pre-create the three *_aws.rego files. An empty .rego file is a parse error, and it would break the health checks.  
 
+```
+# from the repo root
+mkdir -p policies scripts evidence/lab-3-4
 
+touch scripts/policy-gate.sh
 
+# README may already exist from Lab 3.3; create it only if missing
+touch policies/README.md
+chmod +x scripts/policy-gate.sh
 
-
-
-
-
-
+find scripts/policy-gate.sh evidence/lab-3-4 | sort
+```
 
 
 
