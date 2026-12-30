@@ -513,6 +513,23 @@ chmod +x scripts/policy-gate.sh
 
 find scripts/policy-gate.sh evidence/lab-3-4 | sort
 ```
+Before we add additional policies, we'll confirm that the previous labs policies are still healthy.   
+```
+# from the repo root
+opa test -v policies/    # expect 8/8 PASS
+```
+
+Next, we'll plan the AWS buckets and capture `plan.json`.  
+```
+# from the repo root
+cd terraform/primitives/compliant-s3
+
+terraform init
+# Pass the same vars Lab 2.3 used so plan doesn't prompt (CI can't type answers):
+terraform plan -out=tfplan -var="project_name=cgep-lab" -var="environment=dev"
+terraform show -json tfplan > plan.json
+cd ../../..
+
 
 
 
