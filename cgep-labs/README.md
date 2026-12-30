@@ -466,6 +466,7 @@ Expected:
   "[AC-3] google_storage_bucket.bad_public: bucket allows public access. Remediation: set uniform_bucket_level_access=true and public_access_prevention=\"enforced\"."
 ]
 ```
+
 Fixed that and now we there's nothing to tear down. The fixture is plan-only; we never applied it, so no live resources exist.  
 ---
 ### Integrating Policy as Code with Terraform via Conftest (AWS) 
