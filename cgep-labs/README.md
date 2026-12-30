@@ -526,9 +526,12 @@ cd terraform/primitives/compliant-s3
 
 terraform init
 # Pass the same vars Lab 2.3 used so plan doesn't prompt (CI can't type answers):
-terraform plan -out=tfplan -var="project_name=cgep-lab" -var="environment=dev"
+terraform plan -out=tfplan -var="project_name=cgep-lab" -var="environment=dev"  # expect 11 to add...
 terraform show -json tfplan > plan.json
 cd ../../..
+```
+
+
 
 
 
