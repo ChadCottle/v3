@@ -525,12 +525,30 @@ Next, we'll plan the AWS buckets and capture `plan.json`.
 cd terraform/primitives/compliant-s3
 
 terraform init
-# Pass the same vars Lab 2.3 used so plan doesn't prompt (CI can't type answers):
+# Pass the same vars Lab 1 used so plan doesn't prompt (CI can't type answers):
 terraform plan -out=tfplan -var="project_name=cgep-lab" -var="environment=dev"  # expect 11 to add...
 terraform show -json tfplan > plan.json
 cd ../../..
 ```
 
+Run our GCP policies against the AWS plan and watch what happens:  
+```
+conftest test --policy policies --namespace compliance.sc28 terraform/primitives/compliant-s3/plan.json
+conftest test --policy policies --namespace compliance.ac3  terraform/primitives/compliant-s3/plan.json
+conftest test --policy policies --namespace compliance.cm6  terraform/primitives/compliant-s3/plan.json
+```
+
+**What we see:**  
+2 tests, 2 passed, 0 warnings, 0 failures, 0 exceptions  
+
+2 tests, 2 passed, 0 warnings, 0 failures, 0 exceptions  
+
+1 test, 1 passed, 0 warnings, 0 failures, 0 exceptions  
+
+**The Lesson**  
+The `SC-28` and `AC-3` policies report a pass, but with zero actual coverage. Because they target `google_storage_bucket` and `google_compute_firewall`, neither rule matches any resource in an AWS plan—resulting in a silent, meaningless green check.  
+
+This highlights the core principle of multi-cloud policy: control IDs like `SC-28` are portable, whereas hardcoded resource checks like `resource.type == "google_storage_bucket"` are not. While you could generalize each rule to span multiple clouds, writing per-cloud variants keeps the logic concise and maintainable. By sharing the same control IDs across variants, the policy library remains organized by compliance control rather than cloud provider.  
 
 
 
