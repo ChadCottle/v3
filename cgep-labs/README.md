@@ -470,9 +470,9 @@ Fixed that and now we there's nothing to tear down. The fixture is plan-only; we
 ---
 ### Integrating Policy as Code with Terraform via Conftest (AWS) 
 
-##### The goal:  
+##### The goal: Extend our GCP Rego policy library to AWS while keeping the same control IDs, and package it into a fail-closed `policy-gate.sh` script that blocks non-compliant pull requests in CI.  
 
-##### The brief: 
+##### The brief: Control IDs travel across clouds, but hardcoded resource rules don't. In this lab, we'll watch our Lab 4 GCP rules silently pass an AWS plan with zero coverage, then build AWS variants mapped to those exact same controls (like SC-28). You get cloud-portable policy across divergent implementations, enforced automatically as a fail-closed CI gate via `policy-gate.sh`.  
 
 
 
