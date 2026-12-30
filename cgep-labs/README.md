@@ -478,6 +478,7 @@ Fixed that and now we there's nothing to tear down. The fixture is plan-only; we
 
 This lab uses Conftest so reference the table in [Rego Sidequest](rego-sidequest.md) for a quick refresher.  
 
+At a high level, **Conftest** is an OPA-based utility that evaluates Rego policies against structured configuration files (such as Terraform plans) and emits a pass/fail exit code—making it ideal for automated CI gates.  
 
 
 
