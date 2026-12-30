@@ -476,9 +476,26 @@ Fixed that and now we there's nothing to tear down. The fixture is plan-only; we
 
 ##### The brief: Control IDs travel across clouds, but hardcoded resource rules don't. In this lab, we'll watch our Lab 4 GCP rules silently pass an AWS plan with zero coverage, then build AWS variants mapped to those exact same controls (like SC-28). You get cloud-portable policy across divergent implementations, enforced automatically as a fail-closed CI gate via `policy-gate.sh`.  
 
+---
+
 This lab uses Conftest so reference the table in [Rego Sidequest](rego-sidequest.md) for a quick refresher.  
 
 At a high level, **Conftest** is an OPA-based utility that evaluates Rego policies against structured configuration files (such as Terraform plans) and emits a pass/fail exit code—making it ideal for automated CI gates.  
+
+### What we're building:  
+```
+cgep-labs/
+├── policies/
+│   ├── sc28_encryption_aws.rego      ← new in this lab
+│   ├── ac3_no_public_aws.rego        ← new in this lab
+│   ├── cm6_required_tags_aws.rego    ← new in this lab
+│   └── README.md                     ← update for AWS variants
+├── scripts/
+│   └── policy-gate.sh                ← new in this lab
+└── evidence/lab-3-4/
+    ├── conftest-pass.json            ← filled in when you run the gate
+    └── conftest-fail.json            ← filled in when you run the gate
+```
 
 
 
