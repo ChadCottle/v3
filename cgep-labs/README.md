@@ -539,12 +539,11 @@ conftest test --policy policies --namespace compliance.cm6  terraform/primitives
 ```
 
 **What we see:**  
-$\color{green}{\textsf{  
-2 tests, 2 passed, 0 warnings, 0 failures, 0 exceptions  
 
-2 tests, 2 passed, 0 warnings, 0 failures, 0 exceptions  
++ 2 tests, 2 passed, 0 warnings, 0 failures, 0 exceptions
++ 2 tests, 2 passed, 0 warnings, 0 failures, 0 exceptions
++ 1 test, 1 passed, 0 warnings, 0 failures, 0 exceptions
 
-1 test, 1 passed, 0 warnings, 0 failures, 0 exceptions  }}$ 
 
 **The Lesson**  
 The `SC-28` and `AC-3` policies report a pass, but with zero actual coverage. Because they target `google_storage_bucket` and `google_compute_firewall`, neither rule matches any resource in an AWS plan—resulting in a silent, meaningless green check.  
