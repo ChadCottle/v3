@@ -639,6 +639,23 @@ bash scripts/policy-gate.sh --workspace /tmp/broken
 cp evidence/lab-3-4/conftest-results.json evidence/lab-3-4/conftest-fail.json
 ```
 
+##### Verification  
+Compliant plan: exit 0, zero failures across all namespaces.  
+Broken plan: exit 1, at least one SC-28 failure with the full remediation message.  
+evidence/lab-3-4/conftest-results.json exists after each run.  
+
+#### How this feeds the rest of the course
+
+`scripts/policy-gate.sh` is the exact script our CI calls in Lab 6 (4.3). The capstone's GitHub Actions workflow runs it with `--workspace ./terraform`, and the build goes green or red based on the result. Getting it solid here means it's one less thing to debug when the whole pipeline is running. Our six policies, three control IDs, become the same IDs our OSCAL component cites in Chapter 6, with the Conftest results as their evidence.  
+
+--- 
+
+### Building a GRC Evidence Pipeline (AWS + GitHub Actions)  
+
+##### The goal: 
+
+##### The brief: 
+
 
 
 
