@@ -558,7 +558,7 @@ In short, the policy verifies that an encryption resource is wired to the bucket
 **ac3_no_public_aws.rego**  
 This one is stricter than the GCP version: it requires the public-access-block resource to exist and all four of its flags to be true.  
 
-This one has a lot going on but we can dive deeeper [here] (ac-3-rego-policy-explainer.md).
+This one has a lot going on but we can dive deeeper [here](ac-3-rego-policy-explainer.md).
 
 
 
