@@ -558,7 +558,17 @@ In short, the policy verifies that an encryption resource is wired to the bucket
 **ac3_no_public_aws.rego**  
 This one is stricter than the GCP version: it requires the public-access-block resource to exist and all four of its flags to be true.  
 
-This one has a lot going on but we can dive deeeper [here](ac-3-rego-policy-explainer.md).
+This one has a lot going on but we can dive deeeper [here](ac-3-rego-policy-explainer.md).  
+
+**cm6_required_tags_aws.rego**  
+
+GCP used labels; AWS uses tags. With provider default_tags turned on (as in Lab 1), the merged set lands in tags_all.  
+
+The three `tag_keys` definitions account for all possible tagging states: tags merged via `default_tags` (`tags_all`), locally defined `tags` only, or none. Because Rego evaluates and selects the matching rule natively, you get graceful fallback behavior without chaining conditional statements.  
+
+
+
+
 
 
 
