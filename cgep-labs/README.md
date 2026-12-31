@@ -566,6 +566,38 @@ GCP used labels; AWS uses tags. With provider default_tags turned on (as in Lab 
 
 The three `tag_keys` definitions account for all possible tagging states: tags merged via `default_tags` (`tags_all`), locally defined `tags` only, or none. Because Rego evaluates and selects the matching rule natively, you get graceful fallback behavior without chaining conditional statements.  
 
+Now let's run them:   
+```
+# from the repo root
+for ns in compliance.sc28_aws compliance.ac3_aws compliance.cm6_aws ; do
+  echo "=== $ns ==="
+  conftest test --policy policies --namespace $ns terraform/primitives/compliant-s3/plan.json
+done
+```
+
+Expected:  
+```
+=== compliance.sc28_aws ===
+1 test, 1 passed, 0 warnings, 0 failures, 0 exceptions
+
+=== compliance.ac3_aws ===
+1 test, 1 passed, 0 warnings, 0 failures, 0 exceptions
+
+=== compliance.cm6_aws ===
+1 test, 1 passed, 0 warnings, 0 failures, 0 exceptions
+```
+
+**Now We Will Intentionally Break It**
+```
+# from the repo root
+mkdir -p /tmp/broken && cp terraform/primitives/compliant-s3/*.tf /tmp/broken/
+```
+
+Edit `/tmp/broken/main.tf` and delete the whole resource `aws_s3_bucket_server_side_encryption_configuration primary { ... }` block. Save the file.  
+
+Also open `/tmp/broken/outputs.tf` and delete the entire output `encryption_algorithm` block. This output references the encryption resource we just removed. Leaving it in place causes `terraform plan` to fail with "Reference to undeclared resource", so the plan JSON cannot be generated. Make both edits only in the temporary copy under `/tmp/broken`.  
+
+
 
 
 
