@@ -597,6 +597,29 @@ Edit `/tmp/broken/main.tf` and delete the whole resource `aws_s3_bucket_server_s
 
 Also open `/tmp/broken/outputs.tf` and delete the entire output `encryption_algorithm` block. This output references the encryption resource we just removed. Leaving it in place causes `terraform plan` to fail with "Reference to undeclared resource", so the plan JSON cannot be generated. Make both edits only in the temporary copy under `/tmp/broken`.  
 
+**Re-plan and run the gate:**  
+```
+# from the repo root
+( cd /tmp/broken && terraform init \
+    && terraform plan -out=tfplan -var="project_name=cgep-lab" -var="environment=dev" \
+    && terraform show -json tfplan > plan.json )
+
+conftest test --policy policies --namespace compliance.sc28_aws /tmp/broken/plan.json
+```
+
+Expected:  
+```
+FAIL - /tmp/broken/plan.json - compliance.sc28_aws - [SC-28] aws_s3_bucket.primary: aws_s3_bucket has no matching aws_s3_bucket_server_side_encryption_configuration. Remediation: add one referencing this bucket.
+
+1 test, 0 passed, 0 warnings, 1 failure, 0 exceptions
+```
+
+**The Takeaway:**  
+The non-zero exit code enforces the gate by failing the CI build and blocking the merge. By reporting the affected resource, the violated control, and the required remediation, the output enables developers to fix issues independently without needing to look up `SC-28`.  
+
+**The Wrapper Script**  
+In the next lab we will use this script (`scripts/policy-gate.sh`) in our CI workflow. 
+
 
 
 
