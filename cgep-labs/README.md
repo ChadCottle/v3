@@ -620,6 +620,24 @@ The non-zero exit code enforces the gate by failing the CI build and blocking th
 **The Wrapper Script**  
 In the next lab we will use this script (`scripts/policy-gate.sh`) in our CI workflow. 
 
+**`policy-gate.sh`**
+Three implementation choices in the script reflect standard CI design patterns worth noting:  
+
+- Per-call `STATUS` capture: Recording the exit status after each Conftest invocation prevents a failure in one namespace from terminating the script prematurely, ensuring all violations are aggregated in a single run.  
+- Machine-readable output (`--output=json`): Formatting results as JSON produces a structured artifact that CI can retain directly as audit evidence.  
+- Native exit-code gating: Pass/fail logic relies directly on Conftest's exit code rather than an external parser (such as Python or `jq`), since Conftest automatically returns non-zero when any namespace contains failures.  
+
+```
+# from the repo root  
+
+# compliant: point at the Lab 1 workspace (needs tfplan from Step 2)  
+bash scripts/policy-gate.sh --workspace terraform/primitives/compliant-s3  
+cp evidence/lab-3-4/conftest-results.json evidence/lab-3-4/conftest-pass.json  
+
+# failing: point at the broken copy from previous steps (it already has its own tfplan)
+bash scripts/policy-gate.sh --workspace /tmp/broken
+cp evidence/lab-3-4/conftest-results.json evidence/lab-3-4/conftest-fail.json
+```
 
 
 
