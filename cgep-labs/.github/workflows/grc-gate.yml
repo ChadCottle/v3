@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  id-token: write       # required for AWS OIDC + Cosign keyless (Lab 4.4)
+  id-token: write       # required for AWS OIDC + Cosign keyless (Lab 7)
   contents: read
   pull-requests: write  # required to comment on the PR
 
@@ -48,7 +48,7 @@ jobs:
         run: |
           terraform init -input=false
           terraform validate
-          # Same vars as Lab 2.3 / 3.4. -input=false means missing vars fail the job
+          # Same vars as Lab 1 & 2. -input=false means missing vars fail the job
           # instead of hanging on an interactive prompt the runner can't answer.
           terraform plan -out=tfplan -input=false -no-color \
             -var="project_name=cgep-lab" -var="environment=dev" | tee plan.txt
