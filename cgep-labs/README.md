@@ -717,6 +717,8 @@ aws iam delete-open-id-connect-provider \
   --open-id-connect-provider-arn arn:aws:iam::123456789012:oidc-provider/example.oidcprovider.com
 ````
 
+**Note:** you may need to delete the role `cgep-grc-gate` as well. This is easier to do from the console directly.  
+
 --- 
 
 Apply it using your GitHub org (or username) and yourrepo name:  
