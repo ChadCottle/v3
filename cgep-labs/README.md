@@ -726,8 +726,23 @@ Apply it using your GitHub org (or username) and yourrepo name:
 # from the repo root
 cd terraform/primitives/oidc-trust
 terraform init
-terraform apply -var=github_org=<your-github-org> -var=github_repo=cgep-labs
+terraform apply -var=github_org=<your-github-org> -var=github_repo=<your-repo-name>
 ROLE_ARN=$(terraform output -raw role_arn)
 cd ../../..
 ```
+
+Reading ahead could have saved us some time and work as this is directly from the lab instructions:  
+
+If the account already has a GitHub OIDC provider (some other automation may have created one), Terraform will error on the duplicate. Import it instead of recreating:
+
+```
+ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text --profile default)
+terraform import aws_iam_openid_connect_provider.github \
+  "arn:aws:iam::${ACCOUNT_ID}:oidc-provider/token.actions.githubusercontent.com"
+terraform apply -var=github_org=<your-github-org> -var=github_repo=<your-repo-name>
+ROLE_ARN=$(terraform output -raw role_arn)
+```
+
+> [!SECURITY NOTE] The StringLike condition on `sub` is what binds this role to one repository. Do not loosen it to `repo:*:*`. A role trusted by every repo on GitHub is a role trusted by every attacker who can open a public repo. This single line is the difference between scoped trust and an open door.  
+
 
