@@ -765,3 +765,4 @@ Four configuration choices in this workflow are critical for reliable execution 
 * **Tool-native exit codes:** Pass/fail enforcement relies directly on Conftest (non-zero on policy failure) and `tfsec --minimum-severity HIGH` (non-zero on high/critical findings). The SARIF and `--output=json` outputs exist purely for the evidence artifact—eliminating the need for Python or external JSON parsers on the runner.
 * **Pinned versions (`@v4`, `v0.50.0`, `v1.28.14`):** Prevents unexpected breaking changes from floating tags. For stronger supply-chain security, pin third-party actions to an immutable commit SHA rather than a mutable tag.  
 
+
