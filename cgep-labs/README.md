@@ -678,3 +678,19 @@ To execute `terraform plan`, the workflow requires read access to your AWS accou
 
 OpenID Connect (OIDC) replaces static keys with federated trust. GitHub and AWS establish a trust relationship once. For each workflow run, GitHub presents a short-lived token verifying the originating repository, and AWS issues temporary credentials that expire when the job completes. No secrets are stored, no access persists past the run, and trust remains scoped strictly to one repository.  
 
+### What we're building:  
+```
+cgep-labs/
+├── terraform/primitives/oidc-trust/
+│   └── main.tf                         ← OIDC provider + IAM role
+├── terraform/primitives/compliant-s3/.tfsec/
+│   └── config.yml                      ← excludes the SSE-S3 customer-key check
+├── .github/workflows/
+│   └── grc-gate.yml                    ← the CI pipeline
+└── evidence/lab-4-3/                   ← filled by the workflow artifact
+    ├── plan.json
+    ├── plan.txt
+    ├── conftest-results.json
+    └── tfsec.sarif
+```
+
