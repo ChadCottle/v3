@@ -758,3 +758,10 @@ gh variable set AWS_ROLE_ARN \
 
 This is the heart of the lab. Open **`.github/workflows/grc-gate.yml`** from the scaffold and paste. The paths here point at our `cgep-labs` layout (the compliant-s3 workspace, the root-level `policies/`, and a per-lab evidence folder).  
 
+Four configuration choices in this workflow are critical for reliable execution and auditability:
+
+* **OIDC token permissions (`permissions: id-token: write`):** Required for the credentials step to mint an OIDC token. Omitting it causes a misleading authentication error and is the most common first-run issue.
+* **Failure-resilient evidence steps (`if: always()`):** Applied to the scan, copy, and upload steps. Without `if: always()`, a Conftest failure terminates the job before evidence is preserved. Because compliance evidence must survive the failure it documents, these steps must execute regardless of gate outcome.
+* **Tool-native exit codes:** Pass/fail enforcement relies directly on Conftest (non-zero on policy failure) and `tfsec --minimum-severity HIGH` (non-zero on high/critical findings). The SARIF and `--output=json` outputs exist purely for the evidence artifact—eliminating the need for Python or external JSON parsers on the runner.
+* **Pinned versions (`@v4`, `v0.50.0`, `v1.28.14`):** Prevents unexpected breaking changes from floating tags. For stronger supply-chain security, pin third-party actions to an immutable commit SHA rather than a mutable tag.  
+
