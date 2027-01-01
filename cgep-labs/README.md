@@ -652,9 +652,14 @@ evidence/lab-3-4/conftest-results.json exists after each run.
 
 ### Building a GRC Evidence Pipeline (AWS + GitHub Actions)  
 
-##### The goal: 
+##### The goal: Unlike a typical CI pipeline designed solely for a pass/fail check, this workflow exists to produce auditable compliance evidence.
 
 ##### The brief: While Lab 5's Conftest gate prevents violations locally, it cannot protect against a teammate bypassing the check. This lab promotes that gate to GitHub's servers, where it runs automatically on every pull request. The resulting workflow executes `terraform plan`, evaluates your policies, scans for misconfigurations, and archives a named evidence artifact per run—delivering a control that is simultaneously self-enforcing and self-documenting.
+
+---  
+
+For those new to continuous integration (CI), it refers to automated workflows that execute on a server whenever code is pushed. GitHub Actions is GitHub's native implementation: define your steps in a YAML file, commit it to the repository, and GitHub runs them automatically on every pull request.  
+
 
 
 
