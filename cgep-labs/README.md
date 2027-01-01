@@ -673,14 +673,8 @@ For those new to continuous integration (CI), it refers to automated workflows t
                        └── (Lab 6 adds: Cosign + store in the vault)
 ```
 
+## OIDC  
+To execute `terraform plan`, the workflow requires read access to your AWS account. Historically, teams achieved this by storing static AWS access keys in GitHub Secrets—long-lived credentials that grant standing access if compromised.  
 
-
-
-
-
-
-
-
-
-
+OpenID Connect (OIDC) replaces static keys with federated trust. GitHub and AWS establish a trust relationship once. For each workflow run, GitHub presents a short-lived token verifying the originating repository, and AWS issues temporary credentials that expire when the job completes. No secrets are stored, no access persists past the run, and trust remains scoped strictly to one repository.  
 
