@@ -694,3 +694,5 @@ cgep-labs/
     └── tfsec.sarif
 ```
 
+Create the **OIDC trust** in AWS in `terraform/primitives/oidc-trust/main.tf`  
+
