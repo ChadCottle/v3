@@ -743,6 +743,6 @@ terraform apply -var=github_org=<your-github-org> -var=github_repo=<your-repo-na
 ROLE_ARN=$(terraform output -raw role_arn)
 ```
 
-> [!SECURITY NOTE] The StringLike condition on `sub` is what binds this role to one repository. Do not loosen it to `repo:*:*`. A role trusted by every repo on GitHub is a role trusted by every attacker who can open a public repo. This single line is the difference between scoped trust and an open door.  
+> [!WARNING] The StringLike condition on `sub` is what binds this role to one repository. Do not loosen it to `repo:*:*`. A role trusted by every repo on GitHub is a role trusted by every attacker who can open a public repo. This single line is the difference between scoped trust and an open door.  
 
 
