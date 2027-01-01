@@ -696,3 +696,22 @@ cgep-labs/
 
 Create the **OIDC trust** in AWS in `terraform/primitives/oidc-trust/main.tf`  
 
+If you have deployed and run this lab before, you can list and then delete the provider you previously created.  
+```
+aws iam list-open-id-connect-providers
+```
+
+**Expected:**  
+{
+    "OpenIDConnectProviderList": [
+        {
+            "Arn": "arn:aws:iam::123456789012:oidc-provider/example.oidcprovider.com"
+        }
+    ]
+}
+
+```
+aws iam delete-open-id-connect-provider \
+  --open-id-connect-provider-arn arn:aws:iam::123456789012:oidc-provider/example.oidcprovider.com
+````
+
