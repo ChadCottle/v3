@@ -654,7 +654,7 @@ evidence/lab-3-4/conftest-results.json exists after each run.
 
 ##### The goal: 
 
-##### The brief: 
+##### The brief: While Lab 5's Conftest gate prevents violations locally, it cannot protect against a teammate bypassing the check. This lab promotes that gate to GitHub's servers, where it runs automatically on every pull request. The resulting workflow executes `terraform plan`, evaluates your policies, scans for misconfigurations, and archives a named evidence artifact per run—delivering a control that is simultaneously self-enforcing and self-documenting.
 
 
 
