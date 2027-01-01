@@ -694,6 +694,8 @@ cgep-labs/
     └── tfsec.sarif
 ```
 
+### Lab 6 Summary  
+
 Create the **OIDC trust** in AWS in `terraform/primitives/oidc-trust/main.tf`  
 
 ---
@@ -743,6 +745,16 @@ terraform apply -var=github_org=<your-github-org> -var=github_repo=<your-repo-na
 ROLE_ARN=$(terraform output -raw role_arn)
 ```
 
-> [!WARNING] The StringLike condition on `sub` is what binds this role to one repository. Do not loosen it to `repo:*:*`. A role trusted by every repo on GitHub is a role trusted by every attacker who can open a public repo. This single line is the difference between scoped trust and an open door.  
+> **SECURITY WARNING:** The StringLike condition on `sub` is what binds this role to one repository. Do not loosen it to `repo:*:*`. A role trusted by every repo on GitHub is a role trusted by every attacker who can open a public repo. This single line is the difference between scoped trust and an open door.  
 
+Save the **role ARN** as a repo variable so the workflow can read it. Use the` $ROLE_ARN` we just captured (no copy-paste from the console):  
+```
+gh variable set AWS_ROLE_ARN \
+  --body "$ROLE_ARN" \
+  --repo <your-github-org>/cgep-labs
+  ```
+
+###  Write the Workflow
+
+This is the heart of the lab. Open **`.github/workflows/grc-gate.yml`** from the scaffold and paste. The paths here point at our `cgep-labs` layout (the compliant-s3 workspace, the root-level `policies/`, and a per-lab evidence folder).  
 
