@@ -660,6 +660,18 @@ evidence/lab-3-4/conftest-results.json exists after each run.
 
 For those new to continuous integration (CI), it refers to automated workflows that execute on a server whenever code is pushed. GitHub Actions is GitHub's native implementation: define your steps in a YAML file, commit it to the repository, and GitHub runs them automatically on every pull request.  
 
+## Architecture
+
+```
+  PR opened  ───▶  workflow runs on GitHub's servers
+                       │
+                       ├── Get AWS credentials via OIDC   (no keys stored anywhere)
+                       ├── terraform init / plan
+                       ├── Conftest gate                  (fails the build on a policy violation)
+                       ├── tfsec scan                     (fails on high/critical findings)
+                       ├── Upload evidence artifact        (plan.json, conftest-results.json, tfsec.sarif)
+                       └── (Lab 6 adds: Cosign + store in the vault)
+```
 
 
 
